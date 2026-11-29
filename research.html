@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Research | Advanced Combustion Laboratory</title>
+
+    <meta name="description"
+          content="Research in reaction kinetics, shock-tube experiments, micro-flow reactors, and laser absorption diagnostics at the Advanced Combustion Laboratory, University of Florida.">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #263746;
+            background: #ffffff;
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        a:focus-visible {
+            outline: 3px solid #e6a23c;
+            outline-offset: 4px;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 10px;
+            background: #ffffff;
+            color: #002d56;
+            padding: 10px;
+            z-index: 10;
+        }
+
+        .skip-link:focus {
+            left: 10px;
+        }
+
+        header {
+            background: #002d56;
+            color: #ffffff;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .site-title {
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        nav a {
+            padding: 8px 10px;
+            border-radius: 3px;
+            font-size: 15px;
+        }
+
+        nav a:hover,
+        nav a[aria-current="page"] {
+            background: #164477;
+            color: #ffffff;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 55px 35px 70px;
+        }
+
+        h1 {
+            color: #002d56;
+            font-size: 38px;
+            line-height: 1.2;
+            margin: 0 0 35px;
+        }
+
+        h2 {
+            color: #002d56;
+            font-size: 27px;
+            margin: 0 0 18px;
+        }
+
+        .research-section {
+            margin-bottom: 55px;
+        }
+
+        .intro {
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .intro p {
+            margin: 0 0 15px;
+        }
+
+        figure {
+            margin: 0;
+        }
+
+        figure img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid #d3dce5;
+        }
+
+        figcaption {
+            margin-top: 12px;
+            color: #536779;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        footer {
+            background: #f2f5f8;
+            color: #637587;
+            text-align: center;
+            padding: 20px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 750px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            main {
+                padding: 40px 22px 55px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    <header>
+        <div class="header-container">
+
+            <a class="site-title" href="index.html">
+                Advanced Combustion Laboratory
+            </a>
+
+            <nav aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="research.html" aria-current="page">Research</a>
+                <a href="publications.html">Publications</a>
+                <a href="teaching.html">Teaching</a>
+                <a href="people.html">People</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <h1>Reaction Kinetics</h1>
+
+        <!-- SECTION 1: SHOCK-TUBE FACILITY -->
+
+        <section class="research-section"
+                 aria-labelledby="shock-tube-heading">
+
+            <h2 id="shock-tube-heading">
+                Shock-Tube Facility
+            </h2>
+
+            <div class="intro">
+
+                <p>
+                    To improve the understanding of the combustion chemistry
+                    of a wide range of applications, a shock tube can be used
+                    to create combustion-like conditions, while absorption
+                    spectroscopy enables the detection of specific chemical
+                    species.
+                </p>
+
+                <p>
+                    Measurements of species time histories using laser-based
+                    techniques provide meaningful databases to refine detailed
+                    chemical kinetic models and identify key reactions. Efforts
+                    to increase model fidelity have led to improved agreement
+                    between mechanisms and experiments, increasing the
+                    reliability of fuel-combustion predictions. This is
+                    particularly important for computational fluid dynamics
+                    modelers designing and optimizing next-generation
+                    propulsion technologies.
+                </p>
+
+            </div>
+
+            <figure>
+
+                <img
+                    src="assets/shock-tube-1.png"
+                    alt="Schematic of the shock-tube experimental facility showing the driver and driven sections, incident and reflected shock waves, pressure transducers, optical windows, and laser absorption measurements of reactive species."
+                >
+
+                <figcaption>
+                    Figure 1. Shock-tube experimental configuration and
+                    laser absorption diagnostics for time-resolved measurements
+                    of reactive species. Experimental measurements are
+                    compared with literature data and kinetic-model
+                    predictions to evaluate detailed chemical kinetic
+                    mechanisms.
+                </figcaption>
+
+            </figure>
+
+        </section>
+
+
+        <!-- SECTION 2: MICRO-FLOW REACTOR -->
+
+        <section class="research-section"
+                 aria-labelledby="micro-flow-heading">
+
+            <h2 id="micro-flow-heading">
+                Micro-Flow Reactor
+            </h2>
+
+            <div class="intro">
+
+                <p>
+                    A rather new approach is also extremely attractive:
+                    it involves a micro-flow reactor (MFR) equipped with
+                    either on-line Fourier-transform infrared spectroscopy
+                    (FTIR) or gas chromatography-mass spectrometry (GC-MS),
+                    which can monitor multiple species simultaneously for
+                    many conditions of interest.
+                </p>
+
+                <p>
+                    Multi-speciation combined with several analytical
+                    strategies will successfully enable the energy transition
+                    spanning from achieving reduced greenhouse gas emissions
+                    up to building the next-generation lithium-ion batteries.
+                </p>
+
+            </div>
+
+            <figure>
+
+                <img
+                    src="assets/micro-flow-reactor-1.png"
+                    alt="Micro-flow reactor experimental setup used for chemical-species measurements and analysis."
+                >
+
+                <figcaption>
+                    Figure 2. Micro-flow reactor experimental approach
+                    combining complementary analytical techniques for
+                    simultaneous chemical-species measurements.
+                </figcaption>
+
+            </figure>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Advanced Combustion Laboratory |
+        University of Florida
+    </footer>
+
+</body>
+</html>
