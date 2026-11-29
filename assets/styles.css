@@ -1,3 +1,4 @@
+
 /* General settings */
 
 * {
@@ -48,18 +49,81 @@ a {
     gap: 27px;
 }
 
-.main-navigation a {
+.main-navigation > a,
+.research-dropdown-button {
     color: #ffffff;
+    font-family: inherit;
     font-size: 15px;
     padding: 8px 10px;
     border-radius: 3px;
     transition: background-color 0.2s ease;
 }
 
-.main-navigation a:hover,
-.main-navigation a.active {
+.main-navigation > a:hover,
+.main-navigation > a.active,
+.research-dropdown-button:hover,
+.research-dropdown.open .research-dropdown-button {
     background-color: #164477;
     color: #ffffff;
+}
+
+
+/* Research dropdown menu */
+
+.research-dropdown {
+    position: relative;
+}
+
+.research-dropdown-button {
+    display: block;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    line-height: inherit;
+}
+
+.research-dropdown-button:focus-visible,
+.research-dropdown-menu a:focus-visible {
+    outline: 3px solid #e6a23c;
+    outline-offset: 3px;
+}
+
+.research-dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 230px;
+    padding: 6px 0;
+    background-color: #ffffff;
+    color: #263746;
+    border-radius: 3px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    z-index: 100;
+}
+
+.research-dropdown-menu[hidden] {
+    display: none;
+}
+
+.dropdown-heading {
+    display: block;
+    padding: 9px 15px 6px;
+    color: #002d56;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.research-dropdown-menu a {
+    display: block;
+    padding: 9px 15px;
+    color: #263746;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.research-dropdown-menu a:hover {
+    background-color: #eaf0f5;
+    color: #002d56;
 }
 
 
