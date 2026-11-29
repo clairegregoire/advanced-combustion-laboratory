@@ -29,7 +29,7 @@
         }
 
         a:focus-visible,
-        summary:focus-visible {
+        button:focus-visible {
             outline: 3px solid #e6a23c;
             outline-offset: 4px;
         }
@@ -77,56 +77,50 @@
         }
 
         nav > a,
-        .dropdown-toggle {
+        .research-dropdown-button {
             display: block;
             padding: 8px 10px;
             border-radius: 3px;
             font-size: 15px;
+            font-family: inherit;
             color: #ffffff;
         }
 
         nav > a:hover,
-        .research-nav-dropdown[open] .dropdown-toggle,
-        nav > a[aria-current="page"] {
+        .research-dropdown-button:hover,
+        .research-dropdown.open .research-dropdown-button {
             background: #164477;
             color: #ffffff;
         }
 
         /* RESEARCH DROPDOWN */
 
-        .research-nav-dropdown {
+        .research-dropdown {
             position: relative;
         }
 
-        .dropdown-toggle {
-            list-style: none;
+        .research-dropdown-button {
+            border: 0;
+            background: transparent;
             cursor: pointer;
+            line-height: inherit;
         }
 
-        .dropdown-toggle::-webkit-details-marker {
-            display: none;
-        }
-
-        .dropdown-toggle::after {
-            content: " ▾";
-        }
-
-        .dropdown-menu {
-            display: none;
+        .research-dropdown-menu {
             position: absolute;
             top: 100%;
             left: 0;
-            min-width: 220px;
+            min-width: 230px;
             background: #ffffff;
             color: #263746;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
             border-radius: 3px;
-            z-index: 10;
+            z-index: 100;
             padding: 6px 0;
         }
 
-        .research-nav-dropdown[open] .dropdown-menu {
-            display: block;
+        .research-dropdown-menu[hidden] {
+            display: none;
         }
 
         .dropdown-heading {
@@ -137,15 +131,16 @@
             font-weight: 600;
         }
 
-        .dropdown-menu a {
+        .research-dropdown-menu a {
             display: block;
             color: #263746;
             padding: 9px 15px;
             border-radius: 0;
+            font-size: 15px;
             white-space: nowrap;
         }
 
-        .dropdown-menu a:hover {
+        .research-dropdown-menu a:hover {
             background: #eaf0f5;
             color: #002d56;
         }
@@ -338,25 +333,22 @@
 
                 <a href="index.html">Home</a>
 
-                <details class="research-nav-dropdown">
-                    <summary class="dropdown-toggle" aria-current="page">
+                <div class="research-dropdown">
+                    <button
+                        type="button"
+                        class="research-dropdown-button"
+                        aria-expanded="false"
+                        aria-controls="research-dropdown-menu">
                         Research
-                    </summary>
+                        <span aria-hidden="true">▾</span>
+                    </button>
 
-                    <div class="dropdown-menu">
-                        <span class="dropdown-heading">
-                            Experimental Facilities
-                        </span>
-
-                        <a href="research.html#shock-tube">
-                            1. Shock Tube
-                        </a>
-
-                        <a href="research.html#micro-flow">
-                            2. Micro-Flow Reactor
-                        </a>
+                    <div class="research-dropdown-menu" id="research-dropdown-menu" hidden>
+                        <span class="dropdown-heading">Experimental Facilities</span>
+                        <a href="research.html#shock-tube">1. Shock Tube</a>
+                        <a href="research.html#micro-flow">2. Micro-Flow Reactor</a>
                     </div>
-                </details>
+                </div>
 
                 <a href="publications.html">Publications</a>
                 <a href="teaching.html">Teaching</a>
@@ -487,6 +479,50 @@
     </footer>
 
     <script>
+        /* TOP RESEARCH DROPDOWN */
+
+        const researchDropdown = document.querySelector(".research-dropdown");
+        const researchDropdownButton = document.querySelector(".research-dropdown-button");
+        const researchDropdownMenu = document.querySelector(".research-dropdown-menu");
+
+        function closeResearchDropdown() {
+            researchDropdown.classList.remove("open");
+            researchDropdownButton.setAttribute("aria-expanded", "false");
+            researchDropdownMenu.hidden = true;
+        }
+
+        researchDropdownButton.addEventListener("click", function () {
+            const isOpen = researchDropdown.classList.contains("open");
+
+            if (isOpen) {
+                closeResearchDropdown();
+            } else {
+                researchDropdown.classList.add("open");
+                researchDropdownButton.setAttribute("aria-expanded", "true");
+                researchDropdownMenu.hidden = false;
+            }
+        });
+
+        document.addEventListener("click", function (event) {
+            if (!researchDropdown.contains(event.target)) {
+                closeResearchDropdown();
+            }
+        });
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+                closeResearchDropdown();
+                researchDropdownButton.focus();
+            }
+        });
+
+        researchDropdownMenu.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", closeResearchDropdown);
+        });
+
+
+        /* FACILITY SECTION NAVIGATION */
+
         const sidebarLinks = document.querySelectorAll(
             ".sidebar a[data-section]"
         );
@@ -497,6 +533,14 @@
 
         function showSection(sectionId) {
 
+            const validSection = Array.from(facilitySections).some(
+                section => section.id === sectionId
+            );
+
+            if (!validSection) {
+                sectionId = "shock-tube";
+            }
+
             facilitySections.forEach(section => {
                 const selected = section.id === sectionId;
 
@@ -505,8 +549,7 @@
             });
 
             sidebarLinks.forEach(link => {
-                const selected =
-                    link.dataset.section === sectionId;
+                const selected = link.dataset.section === sectionId;
 
                 link.classList.toggle("active", selected);
 
@@ -519,7 +562,7 @@
         }
 
         sidebarLinks.forEach(link => {
-            link.addEventListener("click", function(event) {
+            link.addEventListener("click", function (event) {
                 event.preventDefault();
 
                 const sectionId = this.dataset.section;
@@ -530,13 +573,19 @@
             });
         });
 
-        const initialSection = window.location.hash.substring(1);
+        function showSectionFromHash() {
+            const sectionId = window.location.hash.substring(1);
 
-        if (initialSection === "micro-flow") {
-            showSection("micro-flow");
-        } else {
-            showSection("shock-tube");
+            if (sectionId === "micro-flow") {
+                showSection("micro-flow");
+            } else {
+                showSection("shock-tube");
+            }
         }
+
+        showSectionFromHash();
+
+        window.addEventListener("hashchange", showSectionFromHash);
     </script>
 
 </body>
