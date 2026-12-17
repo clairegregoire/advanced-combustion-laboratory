@@ -8,7 +8,7 @@
     <title>Research | Advanced Combustion Laboratory</title>
 
     <meta name="description"
-          content="Experimental facilities and research capabilities of the Advanced Combustion Laboratory at the University of Florida.">
+          content="Experimental facilities and chemical kinetics modeling research of the Advanced Combustion Laboratory at the University of Florida.">
 
     <style>
         * {
@@ -110,7 +110,7 @@
             position: absolute;
             top: 100%;
             left: 0;
-            min-width: 230px;
+            min-width: 260px;
             background: #ffffff;
             color: #263746;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
@@ -173,6 +173,10 @@
             margin: 0 0 25px;
         }
 
+        .sidebar h1:not(:first-child) {
+            margin-top: 35px;
+        }
+
         .sidebar a {
             display: block;
             color: #43596d;
@@ -208,6 +212,13 @@
             font-size: 29px;
             line-height: 1.3;
             margin: 0 0 22px;
+        }
+
+        .facility-section h3 {
+            color: #002d56;
+            font-size: 21px;
+            line-height: 1.4;
+            margin: 0 0 15px;
         }
 
         .intro {
@@ -343,10 +354,30 @@
                         <span aria-hidden="true">▾</span>
                     </button>
 
-                    <div class="research-dropdown-menu" id="research-dropdown-menu" hidden>
-                        <span class="dropdown-heading">Experimental Facilities</span>
-                        <a href="research.html#shock-tube">1. Shock Tube</a>
-                        <a href="research.html#micro-flow">2. Micro-Flow Reactor</a>
+                    <div class="research-dropdown-menu"
+                         id="research-dropdown-menu"
+                         hidden>
+
+                        <span class="dropdown-heading">
+                            Experimental Facilities
+                        </span>
+
+                        <a href="research.html#shock-tube">
+                            1. Shock Tube
+                        </a>
+
+                        <a href="research.html#micro-flow">
+                            2. Micro-Flow Reactor
+                        </a>
+
+                        <span class="dropdown-heading">
+                            Chemical Kinetics Modeling
+                        </span>
+
+                        <a href="research.html#chemical-kinetics">
+                            1. <em>Ab initio</em> Calculations
+                        </a>
+
                     </div>
                 </div>
 
@@ -377,6 +408,13 @@
             <a href="#micro-flow"
                data-section="micro-flow">
                 2. Micro-Flow Reactor
+            </a>
+
+            <h1>Chemical Kinetics Modeling</h1>
+
+            <a href="#chemical-kinetics"
+               data-section="chemical-kinetics">
+                1. <em>Ab initio</em> Calculations
             </a>
 
         </aside>
@@ -469,6 +507,27 @@
 
             </section>
 
+            <!-- CHEMICAL KINETICS MODELING -->
+
+            <section id="chemical-kinetics"
+                     class="facility-section"
+                     aria-labelledby="chemical-kinetics-heading"
+                     hidden>
+
+                <h2 id="chemical-kinetics-heading">
+                    Chemical Kinetics Modeling
+                </h2>
+
+                <h3>
+                    1. <em>Ab initio</em> Calculations
+                </h3>
+
+                <p class="intro">
+                    Section in progress.
+                </p>
+
+            </section>
+
         </div>
 
     </main>
@@ -521,7 +580,7 @@
         });
 
 
-        /* FACILITY SECTION NAVIGATION */
+        /* RESEARCH SECTION NAVIGATION */
 
         const sidebarLinks = document.querySelectorAll(
             ".sidebar a[data-section]"
@@ -576,8 +635,12 @@
         function showSectionFromHash() {
             const sectionId = window.location.hash.substring(1);
 
-            if (sectionId === "micro-flow") {
-                showSection("micro-flow");
+            const validSection = Array.from(facilitySections).some(
+                section => section.id === sectionId
+            );
+
+            if (validSection) {
+                showSection(sectionId);
             } else {
                 showSection("shock-tube");
             }
@@ -586,6 +649,7 @@
         showSectionFromHash();
 
         window.addEventListener("hashchange", showSectionFromHash);
+
     </script>
 
 </body>
